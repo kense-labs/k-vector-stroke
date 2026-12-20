@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_stroke_core;
 
 import std;
 

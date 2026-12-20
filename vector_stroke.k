@@ -1,7 +1,7 @@
 namespace vector_stroke;
 
 import std;
-import .internal.core;
+import .internal.vector_stroke_core;
 
 struct StrokeSpec {
     seg_len:      i64 = 100,
@@ -42,6 +42,6 @@ fn expand_stroke(req: StrokeSpec&) -> StrokeResult {
         rc:              0,
         expanded_len:    req.seg_len + ext,
         expanded_height: req.stroke_width,
-        vertex_count:    4 + core::cap_extra_vertices(req.cap_style),
+        vertex_count:    4 + vector_stroke_core::cap_extra_vertices(req.cap_style),
     };
 }
