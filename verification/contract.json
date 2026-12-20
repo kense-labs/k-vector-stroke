@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 矢量描边轮廓扩展器，按线宽、端点帽(Butt/Round/Square)与斜接上限计算外扩包围盒与轮廓顶点数。",
+  "domain": "线宽(0..10)、端点帽类型(0..3)与斜接上限共 24 组描边验证。",
+  "mutant": [
+    "    if req.stroke_width <= 0 || req.stroke_width > 1000 {",
+    "    if req.stroke_width < 0 || req.stroke_width > 1000 {"
+  ]
+}
