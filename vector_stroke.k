@@ -18,7 +18,7 @@ struct StrokeResult {
     vertex_count:    i64  = 0,
 }
 
-fn stroke_diagnostic(rc: i64) -> const u8[:] {
+inline fn stroke_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_segment_length"; }
     if rc == 2 { return "invalid_stroke_width"; }
@@ -26,7 +26,7 @@ fn stroke_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn expand_stroke(req: StrokeSpec&) -> StrokeResult {
+inline fn expand_stroke(req: StrokeSpec&) -> StrokeResult {
     if req.seg_len < 0 || req.seg_len > 100000 {
         return StrokeResult { ok: false, rc: 1, .. };
     }
